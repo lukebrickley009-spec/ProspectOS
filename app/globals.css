@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0e0f11;
+  color: #eef2f7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+.light {
+  color-scheme: light;
+}
+
+.light body,
+body.light {
+  background: #f6f7f9;
+  color: #14161a;
+}
+
+@layer components {
+  .panel {
+    @apply border border-line bg-panel shadow-soft;
+    border-radius: 8px;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-zinc-950 px-3 py-2 text-sm text-ink outline-none transition focus:border-brand;
+  }
+
+  .light .field {
+    @apply border-zinc-300 bg-white text-zinc-950;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line px-3 py-2 text-sm font-medium transition hover:border-zinc-500;
+  }
+
+  .btn-primary {
+    @apply border-teal-400/30 bg-teal-400 text-zinc-950 hover:border-teal-200;
+  }
+}

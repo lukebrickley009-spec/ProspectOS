@@ -1,0 +1,15 @@
+services:
+  prospectos:
+    build: .
+    container_name: prospectos
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: file:/app/prisma/data/prospectos.db
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    volumes:
+      - prospectos-data:/app/prisma/data
+    ports:
+      - "3000:3000"
+
+volumes:
+  prospectos-data:

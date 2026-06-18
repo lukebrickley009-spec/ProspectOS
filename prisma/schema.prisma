@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Prospect {
+  id               String         @id @default(cuid())
+  businessName     String
+  niche            String
+  town             String
+  phone            String?
+  email            String?
+  website          String?
+  address          String?
+  googleRating     Float?
+  reviewCount      Int?
+  ownerName        String?
+  status           String         @default("RESEARCHING")
+  opportunityScore Int            @default(5)
+  notes            String?
+  nextAction       String?
+  nextActionDate   DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  audit            WebsiteAudit?
+  notesList        Note[]
+  outreach         Outreach[]
+  tasks            Task[]
+  timeline         TimelineEvent[]
+
+  @@index([businessName])
+  @@index([town])
+  @@index([niche])
+  @@index([status])
+  @@index([nextActionDate])
+}
+
+model WebsiteAudit {
+  id                String   @id @default(cuid())
+  prospectId        String   @unique
+  hasWebsite        Boolean  @default(false)
+  contactForm       Boolean  @default(false)
+  bookingSystem     Boolean  @default(false)
+  testimonials      Boolean  @default(false)
+  reviewSection     Boolean  @default(false)
+  chatWidget        Boolean  @default(false)
+  mobileFriendly    Boolean  @default(false)
+  opportunityNotes  String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  prospect          Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+}
+
+model Note {
+  id         String   @id @default(cuid())
+  prospectId String
+  content    String
+  tags       String?
+  createdAt  DateTime @default(now())
+  prospect   Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@index([prospectId])
+}
+
+model Outreach {
+  id         String         @id @default(cuid())
+  prospectId String
+  date       DateTime       @default(now())
+  method     String
+  result     String
+  notes      String?
+  prospect   Prospect       @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@index([prospectId])
+  @@index([method])
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  prospectId  String?
+  title       String
+  dueDate     DateTime?
+  completed   Boolean   @default(false)
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  prospect    Prospect? @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@index([prospectId])
+  @@index([dueDate])
+  @@index([completed])
+}
+
+model TimelineEvent {
+  id         String   @id @default(cuid())
+  prospectId String
+  type       String
+  title      String
+  body       String?
+  createdAt  DateTime @default(now())
+  prospect   Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@index([prospectId])
+}
