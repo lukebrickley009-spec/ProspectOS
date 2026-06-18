@@ -55,3 +55,4 @@ npm run db:reset
 ## Discovery Architecture
 
 Version 1 uses a mock discovery service in `lib/discovery.ts`. The API route at `app/api/discovery/route.ts` is structured so Google Places can replace the mock provider without changing the Discovery page or import pipeline.
+# ProspectOS
