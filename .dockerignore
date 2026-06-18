@@ -1,0 +1,20 @@
+# Never copy host build artifacts into the image — host node_modules contains a
+# macOS/native Prisma engine that would overwrite the Linux engine built inside
+# the container and break Prisma at runtime.
+node_modules
+.next
+.git
+.gitignore
+
+# Secrets and local data must not leak into the image; the DB lives in a volume.
+.env
+.env.*
+prisma/data
+
+# Misc
+npm-debug.log*
+Dockerfile
+docker-compose.yml
+README.md
+coverage
+dist

@@ -1,5 +1,8 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // "native" covers local dev; "debian-openssl-3.0.x" matches the node:22-slim
+  // (Debian 12 / OpenSSL 3) runtime used in Docker so the engine runs on the VPS.
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
